@@ -9,9 +9,26 @@
   function notice(s){$("notice").hidden=!s;$("notice").textContent=s||""}
   function setConnected(ok){$("connectionLabel").textContent=ok?"Database connected":"Not connected";$("dbStatus").textContent=ok?"Supabase connected":"Configuration required"}
   function showDashboard(user){$("loginPanel").hidden=true;$("dashboard").hidden=false;$("signOut").hidden=false;document.querySelector(".live-pill").innerHTML='<i></i> '+escapeHtml(user.email||"AUTHENTICATED");loadData()}
+  async function ensureAdvancedProjects(){
+    const listings=[
+      {slug:"ai-face-attendance",title:"AI-Powered Face Recognition Attendance System",category:"AI & Computing",summary:"Build a consent-based attendance kiosk using face recognition, timestamped records and a local dashboard.",description:"Create a Raspberry Pi or PC-based attendance prototype that detects and recognizes enrolled participants, records timestamps and displays attendance on a local dashboard. Use informed consent for enrolment, provide a non-biometric attendance alternative, restrict access to records, and define secure retention and deletion procedures.",specifications:{platform:"Raspberry Pi 4/5 or laptop",vision:"Face detection and matching for enrolled users",attendance:"Timestamped attendance records and local dashboard",privacy:"Informed opt-in, non-biometric alternative, access controls and retention/deletion policy",extensions:"Liveness checks and CSV export"},bom:["Raspberry Pi 4/5 or laptop","Camera module or USB webcam","Display","Optional buzzer","Local database and storage","Regulated power supply"],difficulty:"Advanced",estimated_days:42,currency:"PKR",featured:true,published:true,image_path:"assets/catalog/rfid.svg"},
+      {slug:"smart-dustbin",title:"Smart Dustbin with Automatic Lid & Fill-Level Monitoring",category:"Smart Cities & Automation",summary:"Build a touch-free dustbin with automatic lid operation and fill-level monitoring.",description:"Use an ultrasonic sensor to detect a nearby hand and open the lid with a servo. A second sensor measures the waste level; an ESP32 can optionally send a full-bin alert to a local or mobile dashboard.",specifications:{lid:"Touch-free automatic opening and closing",sensing:"Ultrasonic hand detection and fill-level measurement",controller:"Arduino Uno or ESP32",extensions:"OLED status, buzzer alert and IoT dashboard"},bom:["Arduino Uno or ESP32","Two ultrasonic sensors","SG90 servo or suitable geared actuator","Small bin with hinged lid","Optional OLED display or buzzer"],difficulty:"Beginner",estimated_days:14,currency:"PKR",featured:true,published:true,image_path:"assets/catalog/hc.svg"}
+    ];
+    const slugs=listings.map(x=>x.slug);
+    const {data:existing,error:readError}=await db.from("projects").select("slug").in("slug",slugs);
+    if(readError)throw readError;
+    const present=new Set((existing||[]).map(x=>x.slug));
+    const missing=listings.filter(x=>!present.has(x.slug));
+    if(!missing.length)return;
+    const {error:insertError}=await db.from("projects").insert(missing);
+    if(insertError)throw insertError;
+    notice("Added the two missing built-in projects to the database. You can now manage them below.");
+  }
   async function loadData(){
     if(!db)return;
     notice("");
+    try{await ensureAdvancedProjects()}catch(err){notice("Could not add the two missing projects: "+(err.message||"Check database permissions and run the advanced-projects SQL migration."));}
+
     const [r,p,c,o]=await Promise.all([
       db.from("project_requests").select("id,reference,customer_name,email,title,category,status,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("projects").select("id,title,category,published,image_path,created_at").order("created_at",{ascending:false}).limit(100),
