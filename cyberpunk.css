@@ -194,3 +194,18 @@ body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
   .project-image{height:230px;min-height:230px}
   .product-image{height:190px;min-height:190px}
 }
+
+/* PCB design and fabrication service module */
+.pcb-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:28px}
+.pcb-service-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:26px;border:1px solid rgba(177,126,255,.25);border-radius:18px;background:linear-gradient(145deg,rgba(32,20,58,.88),rgba(13,12,29,.94));overflow:hidden}
+.pcb-service-card:before{content:"";position:absolute;inset:0 auto auto 0;width:100%;height:2px;background:linear-gradient(90deg,#a855f7,#55d6ff,transparent)}
+.pcb-service-tag{font-size:.68rem;letter-spacing:.14em;color:#b9a0ff;font-weight:700}
+.pcb-layer-mark{font-size:3.6rem;line-height:1;font-weight:800;letter-spacing:-.08em;color:#f4edff}
+.pcb-layer-mark span{font-size:1.1rem;letter-spacing:.02em;color:#b78aff;margin-left:5px}
+.pcb-service-card h3{margin:0;font-size:1.35rem}
+.pcb-service-card p{color:var(--muted,#aaa);line-height:1.65;margin:0}
+.pcb-service-card ul{padding-left:19px;margin:0 0 8px;color:#ded5ef;line-height:1.9}
+.pcb-service-card .btn{margin-top:auto}
+.pcb-service-note{margin-top:18px;color:var(--muted,#aaa);font-size:.82rem;line-height:1.6}
+@media(max-width:900px){.pcb-service-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.pcb-service-grid{grid-template-columns:1fr}.pcb-service-card{padding:22px}}
