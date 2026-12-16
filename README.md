@@ -19,26 +19,26 @@ PakSpark is a South Asia-focused electronics project library, component catalogu
 The admin page is a real Supabase Auth client, not a hard-coded demo password. It will not accept a login until the backend is configured.
 
 1. Create a Supabase project.
-2. Open the SQL Editor and run `supabase/schema.sql`.
+2. Open the SQL Editor and run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, then `supabase/checkout.sql`.
 3. Create your own user in Supabase Authentication (invite or sign up using your verified business email).
 4. Copy that user's Auth UID. Run `supabase/admin-bootstrap.sql` after replacing the placeholder UUID. This grants the first admin role. Keep this step private and never expose service credentials.
-5. Copy `supabase-config.example.js` to `supabase-config.js`; set the project URL and anon/publishable key. This file is intentionally not committed. The anon key is public by design; database access is protected by RLS.
+5. Set the project URL and anon/publishable key in `supabase-config.js` for local testing. For GitHub Pages, configure the repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the deployment workflow writes the public client config at build time. The anon key is public by design; RLS protects database access. The anon key is public by design; database access is protected by RLS.
 6. Deploy the enquiry Edge Function:
    ```sh
    supabase functions deploy submit-request --no-verify-jwt
    ```
    The function uses the project's server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable; do not place it in any frontend file.
-7. Open `/admin.html`, sign in and confirm the dashboard loads.
+7. Deploy both Edge Functions: `supabase functions deploy submit-request --no-verify-jwt` and `supabase functions deploy create-order --no-verify-jwt`.\n8. Open `/admin.html`, sign in and confirm the dashboard loads.
 
 ### Admin capabilities currently implemented
 - Supabase email/password sign-in and admin-membership check.
 - Overview metrics and recent enquiry queue.
-- Update enquiry workflow status.
+- Update enquiry workflow status.\n- View customer orders and update fulfilment status.\n- Create transactional guest orders through a server-side function; stock is validated and decremented atomically.
 - View project and component catalogue records.
 - Publish/unpublish projects and activate/deactivate components.
 - Refresh live data from Supabase.
 
-Adding and editing catalogue records, quote builder/PDF generation, customer accounts, order fulfilment and payments are not yet implemented. Do not advertise them as live capabilities.
+Catalogue editing and quote builder/PDF generation are not yet implemented. Customer accounts, online card payments, payment webhooks, courier integrations and shipment tracking are not implemented. Checkout currently creates a manual-payment order request only.
 
 ## Enquiry intake
 When `supabase-config.js` is configured, the storefront posts enquiries to the `submit-request` Edge Function. The function validates required fields and inserts a request server-side. Without configuration, the form remains in clearly labelled local demo mode and records are not visible in the admin dashboard.
@@ -52,7 +52,7 @@ Public URL: https://ammaribrahimbinumar.github.io/paksparks/
 
 ## Important production limitations
 This is not yet a complete e-commerce platform:
-- Cart and checkout remain a front-end demo. No order is created and no payment is collected.
+- Checkout creates an order only after the database migrations and `create-order` Edge Function are deployed. It is manual-payment only: no online payment is collected.
 - Catalogue seed data and displayed prices are illustrative; verify stock, supplier prices, taxes and delivery before accepting payment. Currency conversion is indicative and depends on an external exchange-rate feed; final quotations should always be issued in the agreed transaction currency. Product photos are sourced from external supplier/listing pages and should be replaced with owned or licensed images before commercial launch.
 - File attachments are not enabled.
 - Quote generation, customer portal, stock reservation, shipment tracking and payment webhooks need implementation and testing.
