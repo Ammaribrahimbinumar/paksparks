@@ -118,3 +118,15 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d69c
 .row-image-upload{display:block;margin-top:5px;color:#d6b4f4;font-size:9px;cursor:pointer}
 .row-image-upload input{display:block;width:150px;max-width:100%;padding:3px;margin-top:3px;font-size:9px}
 .catalog-thumb{margin-bottom:3px}
+
+
+/* Admin motion polish */
+.admin-shell,.admin-main{animation:admin-enter .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes admin-enter{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.admin-sidebar a,.admin-nav a,.sidebar a{transition:transform .22s ease,color .22s ease,background .22s ease,border-color .22s ease}
+.admin-sidebar a:hover,.admin-nav a:hover,.sidebar a:hover{transform:translateX(5px);box-shadow:inset 2px 0 #d69cff,0 0 24px #a855f71a}
+.metric-card,.stat-card,.panel,.admin-card{transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.metric-card:hover,.stat-card:hover,.panel:hover,.admin-card:hover{transform:translateY(-4px);border-color:#b879e8;box-shadow:0 16px 42px #8b35c822}
+input,select,textarea,button{transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease}
+button:not(:disabled):active{transform:translateY(1px) scale(.985)}
+@media(prefers-reduced-motion:reduce){.admin-shell,.admin-main{animation:none}.metric-card,.stat-card,.panel,.admin-card{transition:none}}
