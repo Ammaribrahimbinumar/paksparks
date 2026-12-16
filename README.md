@@ -22,7 +22,7 @@ The admin page is a real Supabase Auth client, not a hard-coded demo password. I
 2. Open the SQL Editor and run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, `supabase/projects-seed.sql`, then `supabase/checkout.sql`.
 3. Create your own user in Supabase Authentication (invite or sign up using your verified business email).
 4. Copy that user's Auth UID. Run `supabase/admin-bootstrap.sql` after replacing the placeholder UUID. This grants the first admin role. Keep this step private and never expose service credentials.
-5. Set the project URL and anon/publishable key in `supabase-config.js` for local testing. For GitHub Pages, configure the repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the deployment workflow writes the public client config at build time. The anon key is public by design; RLS protects database access. The anon key is public by design; database access is protected by RLS.
+5. Set the project URL and anon/publishable key in `supabase-config.js` for local testing. For GitHub Pages, open repository Settings → Secrets and variables → Actions → Variables and add `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the deployment workflow writes the public client config at build time. The anon key is public by design; RLS protects database access.
 6. Deploy the enquiry Edge Function:
    ```sh
    supabase functions deploy submit-request --no-verify-jwt
@@ -38,7 +38,7 @@ The admin page is a real Supabase Auth client, not a hard-coded demo password. I
 - Publish/unpublish projects and activate/deactivate components.
 - Refresh live data from Supabase.
 
-Catalogue editing and quote builder/PDF generation are not yet implemented. Customer accounts, online card payments, payment webhooks, courier integrations and shipment tracking are not implemented. Checkout currently creates a manual-payment order request only.
+Editing existing catalogue records, quote builder/PDF generation and customer accounts are not yet implemented. Admin can add records and change listing visibility. Customer accounts, online card payments, payment webhooks, courier integrations and shipment tracking are not implemented. Checkout currently creates a manual-payment order request only.
 
 ## Enquiry intake
 When `supabase-config.js` is configured, the storefront posts enquiries to the `submit-request` Edge Function. The function validates required fields and inserts a request server-side. Without configuration, the form remains in clearly labelled local demo mode and records are not visible in the admin dashboard.
