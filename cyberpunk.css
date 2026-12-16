@@ -209,3 +209,21 @@ body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
 .pcb-service-note{margin-top:18px;color:var(--muted,#aaa);font-size:.82rem;line-height:1.6}
 @media(max-width:900px){.pcb-service-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.pcb-service-grid{grid-template-columns:1fr}.pcb-service-card{padding:22px}}
+
+
+/* Dedicated component catalogue page */
+.component-explore{padding-top:34px;padding-bottom:34px}
+.component-explore-inner{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px;border:1px solid #593773;border-radius:16px;background:linear-gradient(110deg,#21112e,#140d25)}
+.component-explore h2{font:700 clamp(22px,3vw,34px) 'Space Grotesk',sans-serif;margin:9px 0}
+.component-explore p{margin:0;color:#b0a0c6;max-width:650px}
+.components-page>.hero{min-height:330px;height:auto;padding-top:90px;padding-bottom:55px}
+.components-page>.hero .hero-copy{max-width:850px}
+.components-page>.hero .hero-art,.components-page>.hero .hero-scroll{display:none}
+.components-page>.stats,.components-page>#projects,.components-page>.feature-band,.components-page>#pcb-services,.components-page>.process-section,.components-page>#custom,.components-page>#learn,.components-page>#partnership,.components-page>.faq-section{display:none!important}
+.components-page>.components-store{display:block!important;padding-top:52px;min-height:65vh}
+.components-page>.components-store .section-head{margin-bottom:28px}
+.components-page>.components-store .product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.components-page>.components-store .store-toolbar{position:sticky;top:78px;z-index:20;padding:12px;background:#100a19ed;border:1px solid #38234f;border-radius:12px;backdrop-filter:blur(14px)}
+@media(max-width:1000px){.components-page>.components-store .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.component-explore-inner{align-items:flex-start;flex-direction:column}.components-page>.components-store .product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.components-page>.components-store .store-toolbar{position:static}}
+@media(max-width:460px){.components-page>.components-store .product-grid{grid-template-columns:1fr}}
