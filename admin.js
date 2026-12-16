@@ -33,7 +33,7 @@
       db.from("project_requests").select("id,reference,customer_name,email,phone,country,institution,title,category,requirements,budget,requested_delivery,status,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("projects").select("id,title,category,published,image_path,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("products").select("id,title,category,price_amount,active,stock_quantity,image_path").order("created_at",{ascending:false}).limit(100),
-      db.from("orders").select("id,order_number,customer_name,email,phone,country,city,address,postal_code,total,currency,payment_status,status,created_at").order("created_at",{ascending:false}).limit(100),
+      db.from("orders").select("id,order_number,customer_name,email,phone,country,city,province,address,postal_code,shipping_charge,total,currency,payment_status,status,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("order_lines").select("id,order_id,description,quantity,unit_price,line_total").order("id",{ascending:true})
     ]);
     const err=[r.error,p.error,c.error,o.error].find(Boolean);
@@ -75,10 +75,10 @@
         const panel=document.createElement("div");panel.className="record-details";
         const add=(label,value,wide=false)=>{const box=document.createElement("div");if(wide)box.className="detail-wide";const small=document.createElement("small");small.textContent=label;const strong=document.createElement(wide?"p":"b");strong.textContent=value||"Not provided";box.append(small,strong);panel.appendChild(box)};
         if(view==="orders"){
-          add("EMAIL",record.email);add("PHONE",record.phone);add("COUNTRY / CITY",(record.country||"")+" / "+(record.city||""));add("FULL DELIVERY ADDRESS",record.address,true);add("POSTAL CODE",record.postal_code);
+          add("EMAIL",record.email);add("PHONE",record.phone);add("COUNTRY / PROVINCE / CITY",(record.country||"")+" / "+(record.province||"")+" / "+(record.city||""));add("FULL DELIVERY ADDRESS",record.address,true);add("POSTAL CODE",record.postal_code);
           const box=document.createElement("div");box.className="detail-wide";const label=document.createElement("small");label.textContent="ORDER ITEMS";box.appendChild(label);
           const items=cache.orderLines.filter(item=>item.order_id===record.id);
-          if(items.length){items.forEach(item=>{const line=document.createElement("div");line.className="order-item-line";line.textContent=item.description+" × "+item.quantity+" — "+money(item.line_total);box.appendChild(line)})}else{const p=document.createElement("p");p.textContent="No item details available.";box.appendChild(p)}panel.appendChild(box);add("ORDER TOTAL",money(record.total));
+          if(items.length){items.forEach(item=>{const line=document.createElement("div");line.className="order-item-line";line.textContent=item.description+" × "+item.quantity+" — "+money(item.line_total);box.appendChild(line)})}else{const p=document.createElement("p");p.textContent="No item details available.";box.appendChild(p)}panel.appendChild(box);add("DELIVERY CHARGE",money(record.shipping_charge));add("ORDER TOTAL",money(record.total));
         }else{add("PHONE",record.phone);add("INSTITUTION",record.institution);add("COUNTRY",record.country);add("BUDGET",record.budget);add("REQUESTED DELIVERY",record.requested_delivery);add("PROJECT REQUIREMENTS",record.requirements,true)}
         content.appendChild(panel);detail.appendChild(content);row.after(detail);
         button.onclick=()=>{detail.hidden=!detail.hidden;const open=!detail.hidden;button.textContent=open?"Hide details −":"View details +";button.setAttribute("aria-expanded",String(open))};
