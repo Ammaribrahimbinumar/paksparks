@@ -229,3 +229,18 @@ body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;
 @media(max-width:460px){.components-page>.components-store .product-grid{grid-template-columns:1fr}}
 
 .home-page .store-section{display:none!important}
+
+
+/* Dedicated component catalogue page */
+.component-cta-section{padding-top:30px;padding-bottom:80px}
+.component-cta-card{display:flex;align-items:center;justify-content:space-between;gap:32px;padding:clamp(26px,5vw,54px);border:1px solid #593773;border-radius:18px;background:radial-gradient(ellipse at 80% 20%,#8b35c833,transparent 50%),linear-gradient(120deg,#21112e,#140d25)}
+.component-cta-card h2{margin:12px 0;font-size:clamp(27px,4vw,42px)}
+.component-cta-card p{max-width:600px;color:#b0a0c6;line-height:1.7;margin:0}
+.components-hero{padding:90px 7% 42px;background:radial-gradient(ellipse at 78% 30%,#8b35c833,transparent 48%),#090612}
+.components-hero h1{font:700 clamp(42px,6vw,72px)/1.04 "Space Grotesk",sans-serif;margin:16px 0}
+.components-hero h1 em{color:#d69cff}
+.components-hero p{max-width:700px;color:#b0a0c6;line-height:1.75;font-size:16px}
+.components-hero-actions{display:flex;align-items:center;gap:22px;margin-top:26px;flex-wrap:wrap}
+.components-live-note{font-size:10px;letter-spacing:2px;color:#d69cff}
+.components-hero+.store-section{padding-top:30px}
+@media(max-width:700px){.component-cta-card{align-items:flex-start;flex-direction:column}.components-hero{padding:65px 5% 28px}}
