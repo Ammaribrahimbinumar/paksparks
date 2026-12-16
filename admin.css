@@ -130,3 +130,17 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d69c
 input,select,textarea,button{transition:border-color .2s ease,box-shadow .2s ease,filter .2s ease}
 button:not(:disabled):active{transform:translateY(1px) scale(.985)}
 @media(prefers-reduced-motion:reduce){.admin-shell,.admin-main{animation:none}.metric-card,.stat-card,.panel,.admin-card{transition:none}}
+
+/* Expandable order and enquiry details */
+.expand-toggle{white-space:nowrap;background:#a855f714;border:1px solid #8755a866;color:#e3bdff;padding:7px 10px;border-radius:7px;font-size:10px;font-weight:700}
+.expand-toggle:hover{background:#a855f729;border-color:#d69cff;color:#fff}
+.detail-row td{padding:12px 14px 16px!important;background:#100a19;border-bottom:1px solid #513367}
+.record-details{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding:17px;background:linear-gradient(120deg,#1a1027,#130c1e);border:1px solid #49305d;border-radius:9px}
+.record-details>div{min-width:0;display:flex;flex-direction:column;gap:5px}
+.record-details small{font-size:9px;letter-spacing:1px;color:#b69acb}
+.record-details b{font-size:12px;color:#f2e5ff;overflow-wrap:anywhere}
+.record-details p{margin:0;color:#dfd0ed;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+.record-details .detail-wide{grid-column:1/-1}
+.order-item-line{padding:7px 10px;margin-top:6px;border:1px solid #38234f;border-radius:6px;background:#0d0716;color:#e5d8ef;font-size:11px}
+@media(max-width:700px){.record-details{grid-template-columns:repeat(2,minmax(0,1fr))}.record-details .detail-wide{grid-column:1/-1}}
+@media(max-width:420px){.record-details{grid-template-columns:1fr}.record-details .detail-wide{grid-column:1}}
