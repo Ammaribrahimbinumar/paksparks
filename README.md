@@ -19,7 +19,7 @@ PakSpark is a South Asia-focused electronics project library, component catalogu
 The admin page is a real Supabase Auth client, not a hard-coded demo password. It will not accept a login until the backend is configured.
 
 1. Create a Supabase project.
-2. Open the SQL Editor and run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, then `supabase/checkout.sql`.
+2. Open the SQL Editor and run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, `supabase/projects-seed.sql`, then `supabase/checkout.sql`.
 3. Create your own user in Supabase Authentication (invite or sign up using your verified business email).
 4. Copy that user's Auth UID. Run `supabase/admin-bootstrap.sql` after replacing the placeholder UUID. This grants the first admin role. Keep this step private and never expose service credentials.
 5. Set the project URL and anon/publishable key in `supabase-config.js` for local testing. For GitHub Pages, configure the repository Actions variables `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the deployment workflow writes the public client config at build time. The anon key is public by design; RLS protects database access. The anon key is public by design; database access is protected by RLS.
