@@ -1,41 +1,58 @@
 # PakSpark
 **Ideas into Circuits. Circuits into Reality.**
 
-PakSpark is a South Asia-focused electronics projects, components and custom engineering storefront.
+PakSpark is a South Asia-focused electronics project library, component catalogue and custom engineering enquiry service.
 
-## Current build
-- Responsive project catalogue with category filters and project detail briefs.
-- Component catalogue with search, category filters, sorting and browser-local cart.
-- Custom project enquiry form with locally generated reference IDs.
-- Ohm's Law, LED resistor and voltage divider calculators.
-- Student/university programme messaging and FAQ.
-- Automatic GitHub Pages deployment workflow.
+## What is in the repository
+- Responsive storefront with project categories, component search, sorting and a browser-local build list.
+- Project briefs for robotics, solar, audio, digital logic and IoT.
+- Engineering calculators: Ohm's law, LED resistor and voltage divider.
+- Custom project enquiry form.
+- Cyberpunk-inspired graphite / electric cyan / ultraviolet visual system.
+- Separate administrator workspace at `/admin.html`.
+- Supabase starter schema, authenticated admin dashboard and server-side enquiry intake function.
+- GitHub Actions deployment to GitHub Pages.
 
-## Demo limitations — read before launch
-This is a **static storefront demonstration**, not a production e-commerce backend. Cart and enquiry records are stored only in the visitor's browser localStorage. They are not shared with an administrator and can be cleared by the visitor. Checkout is simulated; no payment is collected. The demo admin view is informational only and is not secured authentication.
+## Admin workspace setup (required before real use)
+The admin page is a real Supabase Auth client, not a hard-coded demo password. It will not accept a login until the backend is configured.
 
-Visible component prices and images are illustrative, not verified live stock or supplier offers. Project listings do not claim unpublished circuit diagrams, firmware, CAD files or demonstration videos exist. University names are prospective targets, not confirmed partners.
+1. Create a Supabase project.
+2. Open the SQL Editor and run `supabase/schema.sql`.
+3. Create your own user in Supabase Authentication (invite or sign up using your verified business email).
+4. Copy that user's Auth UID. Run `supabase/admin-bootstrap.sql` after replacing the placeholder UUID. This grants the first admin role. Keep this step private and never expose service credentials.
+5. Copy `supabase-config.example.js` to `supabase-config.js`; set the project URL and anon/publishable key. This file is intentionally not committed. The anon key is public by design; database access is protected by RLS.
+6. Deploy the enquiry Edge Function:
+   ```sh
+   supabase functions deploy submit-request --no-verify-jwt
+   ```
+   The function uses the project's server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable; do not place it in any frontend file.
+7. Open `/admin.html`, sign in and confirm the dashboard loads.
+
+### Admin capabilities currently implemented
+- Supabase email/password sign-in and admin-membership check.
+- Overview metrics and recent enquiry queue.
+- Update enquiry workflow status.
+- View project and component catalogue records.
+- Publish/unpublish projects and activate/deactivate components.
+- Refresh live data from Supabase.
+
+Adding and editing catalogue records, quote builder/PDF generation, customer accounts, order fulfilment and payments are not yet implemented. Do not advertise them as live capabilities.
+
+## Enquiry intake
+When `supabase-config.js` is configured, the storefront posts enquiries to the `submit-request` Edge Function. The function validates required fields and inserts a request server-side. Without configuration, the form remains in clearly labelled local demo mode and records are not visible in the admin dashboard.
+
+Before public launch, add durable rate limiting (for example a CAPTCHA plus an IP-based rate limiter), abuse monitoring, email notifications, privacy/retention rules and a tested support process. The sample function includes basic validation and a honeypot but is not a complete anti-abuse system.
 
 ## GitHub Pages
-1. Open repository Settings → Pages.
-2. Set Build and deployment → Source: GitHub Actions.
-3. Push to main; the workflow in .github/workflows/deploy.yml publishes the static site.
-4. Expected URL: https://Ammaribrahimbinumar.github.io/paksparks/ after Pages is enabled and the workflow succeeds.
+Repository Settings → Pages → Build and deployment → Source: **GitHub Actions**. Push to `main`; the workflow publishes the static site.
 
-## Production backend architecture
-Recommended: GitHub Pages for the public static frontend + Supabase for Postgres, Auth, private Storage and Row Level Security. Sensitive actions must run in Supabase Edge Functions or another trusted server-side service.
+Public URL: https://ammaribrahimbinumar.github.io/paksparks/
 
-1. Create a Supabase project and apply supabase/schema.sql.
-2. Configure Auth email verification and create the first administrator using a trusted bootstrap process.
-3. Create private Storage buckets for request attachments and private order/quotation documents.
-4. Add only the Supabase project URL and anon/publishable key to the public frontend; never expose a service-role key.
-5. Implement Edge Functions for request intake, uploads, quotation generation and acceptance, order conversion, stock reservation, email notifications and payment webhooks.
-6. Configure email delivery and a payment provider only after merchant onboarding and testing.
-
-The schema is a starter foundation, not a complete audited backend. Test all RLS policies and add rate limiting, CAPTCHA, validation and private Storage policies before accepting customer information. No secrets are committed here.
-
-## Admin account
-There is no production admin login in the static demo. Create the first admin only after Supabase Auth and the trusted admin bootstrap function are deployed. Never commit a default password or service key.
-
-## Pricing and international delivery
-The current demo displays PKR sample prices only. Currency conversion, country-specific price lists, taxes, shipping and inventory need verified suppliers, carrier data and server-managed settings.
+## Important production limitations
+This is not yet a complete e-commerce platform:
+- Cart and checkout remain a front-end demo. No order is created and no payment is collected.
+- Catalogue seed data and displayed prices are illustrative; verify stock, supplier prices, taxes and delivery before accepting payment.
+- File attachments are not enabled.
+- Quote generation, customer portal, stock reservation, shipment tracking and payment webhooks need implementation and testing.
+- University names on the storefront are prospective programme targets, not confirmed partners.
+- Apply and test all SQL policies in a staging project before using real customer data. Never commit service-role keys, passwords or private customer records.
