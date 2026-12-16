@@ -19,7 +19,7 @@ PakSpark is a South Asia-focused electronics project library, component catalogu
 The admin page uses Supabase Auth and does not contain a shared demo password.
 
 1. Create a Supabase project.
-2. In the Supabase SQL Editor, run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, `supabase/projects-seed.sql`, then `supabase/checkout.sql`.
+2. In the Supabase SQL Editor, run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, `supabase/projects-seed.sql`, then `supabase/checkout.sql`. Also run `supabase/storage-setup.sql` to create the public catalogue image bucket and admin-only upload policies.
 3. Create your administrator user in Supabase Authentication.
 4. Copy the user's Auth UID and run `supabase/admin-bootstrap.sql` after replacing its placeholder UUID.
 5. For GitHub Pages, open repository Settings → Secrets and variables → Actions → Variables. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The deployment workflow injects these public client settings at build time. For local testing, set the same values in `supabase-config.js`.
@@ -34,7 +34,7 @@ The admin page uses Supabase Auth and does not contain a shared demo password.
 ### Admin capabilities
 - Supabase email/password authentication and admin-membership checks.
 - Enquiry queue, status updates and overview metrics.
-- Product/project creation, listing visibility controls and stock visibility.
+- Product/project creation with image uploads to Supabase Storage, listing visibility controls and stock visibility.
 - Customer order list and fulfilment-status updates.
 - Server-side guest checkout with stock validation and atomic stock decrement.
 
