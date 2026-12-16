@@ -50,6 +50,7 @@
   }
   document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));renderView()});
   $("refresh").onclick=loadData;
+  const splash=$("brandLoader");if(splash){const dismiss=()=>{splash.classList.add("loader-out");setTimeout(()=>splash.remove(),650)};window.addEventListener("load",()=>setTimeout(dismiss,650),{once:true});setTimeout(dismiss,4500);}
   $("loginForm").onsubmit=async e=>{e.preventDefault();if(!db){message("Supabase is not configured. Follow the setup instructions in README.md.");return}const f=new FormData(e.target);const {data,error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){message(error.message);return}const {data:allowed,error:roleError}=await db.from("admin_members").select("role").eq("user_id",data.user.id).maybeSingle();if(roleError||!allowed){await db.auth.signOut();message("This account is not authorised for the admin workspace.");return}showDashboard(data.user)};
   $("signOut").onclick=async()=>{await db.auth.signOut();location.reload()};
   $("adminLink");
