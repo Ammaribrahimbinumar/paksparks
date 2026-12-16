@@ -126,3 +126,39 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 @keyframes ps-chip-float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -12px;rotate:1deg}}
 @keyframes ps-orbit-turn{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){.brand-loader img,.loader-orbit,.loader-track i,.hero-chip,.orbit-a,.orbit-b{animation:none!important}.reveal-ready{opacity:1;transform:none;transition:none}.project-card,.product-card{transition:none}}
+
+
+/* PAKSPARK / MOTION ENGINE v2 */
+#psProgress{position:fixed;z-index:100001;top:0;left:0;width:100%;height:3px;transform:scaleX(0);transform-origin:left;background:linear-gradient(90deg,#8b5cf6,#d946ef,#67e8f9);box-shadow:0 0 14px #d946ef;pointer-events:none}
+#psParticles{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.5}
+body{isolation:isolate}
+body:before{content:"";position:fixed;inset:-30%;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 18% 22%,#a855f71c,transparent 35%),radial-gradient(ellipse at 82% 68%,#06b6d41a,transparent 32%);filter:blur(28px);animation:ps-ambient-drift 24s ease-in-out infinite alternate}
+@keyframes ps-ambient-drift{0%{transform:translate3d(-2%,0,0) scale(1)}100%{transform:translate3d(3%,-2%,0) scale(1.08)}}
+.hero-art{transform:translate3d(var(--mx,0),var(--my,0),0);transition:transform .25s ease-out}
+.hero-chip{transform-style:preserve-3d;filter:drop-shadow(0 18px 38px #a855f733)}
+.orbit{transform-origin:center;will-change:transform}
+.project-card,.product-card{position:relative;isolation:isolate;overflow:hidden;transform-style:preserve-3d}
+.project-card:before,.product-card:before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;background:radial-gradient(360px circle at var(--px,50%) var(--py,50%),#d7a4ff24,transparent 62%);transition:opacity .3s}
+.project-card.pointer-lit:before,.product-card.pointer-lit:before{opacity:1}
+.project-card:after,.product-card:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;border-radius:inherit;padding:1px;background:linear-gradient(125deg,transparent 15%,#d68cff77 45%,#54e8ff55 60%,transparent 85%);background-size:220% 220%;opacity:0;transition:opacity .35s;mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.project-card:hover:after,.product-card:hover:after{opacity:1;animation:ps-border-sweep 2.4s linear infinite}
+@keyframes ps-border-sweep{to{background-position:220% 220%}}
+.project-image,.product-image{overflow:hidden;position:relative}
+.project-image:after,.product-image:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(115deg,transparent 25%,#fff2 45%,transparent 62%);transform:translateX(-130%);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.project-card:hover .project-image:after,.product-card:hover .product-image:after{transform:translateX(130%)}
+.project-image img,.product-image img{transform:translateZ(18px);will-change:transform}
+.project-card:hover .project-image img,.product-card:hover .product-image img{transform:scale(1.09) translateZ(18px)}
+.btn,.add-btn,.text-link{transform:translate(var(--mag-x,0),var(--mag-y,0));transition:transform .18s ease,filter .25s,box-shadow .25s}
+.btn-primary,.add-btn{position:relative;overflow:hidden}
+.btn-primary:after,.add-btn:after{content:"";position:absolute;top:-120%;left:-35%;width:24%;height:340%;transform:rotate(28deg);background:linear-gradient(90deg,transparent,#fff8,transparent);transition:left .7s}
+.btn-primary:hover:after,.add-btn:hover:after{left:130%}
+.section-head h2 em,.hero h1 em{background:linear-gradient(90deg,#f0c8ff,#b58cff,#6ee7f9,#f0c8ff);background-size:250% auto;background-clip:text;-webkit-background-clip:text;color:transparent;animation:ps-gradient-text 8s linear infinite}
+@keyframes ps-gradient-text{to{background-position:250% center}}
+.stats>div{transition:transform .35s ease,color .35s}
+.stats>div:hover{transform:translateY(-7px)}
+.float-tag{animation:ps-float-tag 6s ease-in-out infinite}
+.tag-two{animation-delay:-2.5s}
+@keyframes ps-float-tag{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-13px) rotate(1deg)}}
+.project-card .project-body,.product-card .product-body{position:relative;z-index:4}
+@media(hover:none){.project-card:before,.product-card:before,.project-card:after,.product-card:after{display:none}.btn,.add-btn,.text-link{transform:none}}
+@media(prefers-reduced-motion:reduce){#psParticles{display:none}body:before,.float-tag,.section-head h2 em,.hero h1 em{animation:none!important}.hero-art{transform:none!important}.project-card:hover .project-image img,.product-card:hover .product-image img{transform:none}}
