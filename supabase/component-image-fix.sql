@@ -20,7 +20,7 @@ update public.products set image_path='https://makershop.ie/image/cache/catalog/
 update public.products set image_path='https://bizweb.dktcdn.net/100/408/906/products/sp0354-4.jpg?v=1632734240517' where sku='soil-moisture';
 update public.products set image_path='https://www.dhm-online.com/4840262/adafruit-bmp280-i2c-or-spi-barometric-pressure-altitude-sensor.jpg' where sku='bmp280';
 
-update public.products set image_path='https://alphaelectronics.pk/wp-content/uploads/2024/07/L293D-IC.jpg' where sku='l293d';
+update public.products set image_path='https://digilog.pk/cdn/shop/files/l293d-ic-dual-h-bridge-motor-driver-1.jpg?v=1786800932&width=500' where sku='l293d';
 update public.products set image_path='https://makerbazar.in/cdn/shop/products/Untitled-2_ffcce2ab-1977-4063-9470-6daf255d7e93_1024x.jpg?v=1586121198' where sku='a4988';
 update public.products set image_path='https://down-tw.img.susercontent.com/file/sg-11134201-7rbl4-lorvaj2p395436' where sku='28byj48-kit';
 
