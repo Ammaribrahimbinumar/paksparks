@@ -60,7 +60,7 @@ begin
     v_order_id, v_order_number, trim(p_customer_name), lower(trim(p_email)),
     trim(p_phone), trim(p_country), trim(p_city), trim(p_address),
     nullif(trim(coalesce(p_postal_code,'')),''), 'PKR', v_total,
-    'awaiting_manual_confirmation', 'pending_payment'
+    'cash_on_delivery', 'pending_payment'
   );
 
   for v_item in select value from jsonb_array_elements(p_items) loop
