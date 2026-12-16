@@ -71,3 +71,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d69c
  .metric-grid{gap:10px}
  .metric{padding:15px}
 }
+
+
+/* Catalogue editor and order-management refinements */
+.catalog-create{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;align-items:center;padding:16px;margin:0 0 18px;border:1px solid rgba(177,92,255,.28);border-radius:14px;background:rgba(124,58,237,.07)}
+.catalog-create b{grid-column:1/-1;color:#c7a5ff;font-size:11px;letter-spacing:.14em}
+.catalog-create input{min-width:0;width:100%;padding:11px 12px;border:1px solid rgba(190,160,255,.2);border-radius:8px;background:#100b1c;color:#f5efff;font:inherit}
+.catalog-create input:focus{outline:2px solid #a855f7;outline-offset:1px}
+.catalog-create button{min-height:40px}
+.order-status{min-width:150px}
