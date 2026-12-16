@@ -1,0 +1,50 @@
+(() => {
+  const cfg=window.PAKSPARK_SUPABASE||{};
+  const $=id=>document.getElementById(id);
+  const configured=cfg.url&&cfg.anonKey&&!cfg.url.includes("YOUR-PROJECT")&&!cfg.anonKey.includes("YOUR_");
+  let db=null,view="overview",cache={requests:[],projects:[],products:[]};
+  const escapeHtml=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const money=n=>"PKR "+Number(n||0).toLocaleString("en-PK");
+  function message(s){$("loginMessage").textContent=s}
+  function notice(s){$("notice").hidden=!s;$("notice").textContent=s||""}
+  function setConnected(ok){$("connectionLabel").textContent=ok?"Database connected":"Not connected";$("dbStatus").textContent=ok?"Supabase connected":"Configuration required"}
+  function showDashboard(user){$("loginPanel").hidden=true;$("dashboard").hidden=false;$("signOut").hidden=false;document.querySelector(".live-pill").innerHTML='<i></i> '+escapeHtml(user.email||"AUTHENTICATED");loadData()}
+  async function loadData(){
+    if(!db)return;
+    notice("");
+    const [r,p,c]=await Promise.all([
+      db.from("project_requests").select("id,reference,customer_name,email,title,category,status,created_at").order("created_at",{ascending:false}).limit(100),
+      db.from("projects").select("id,title,category,published,created_at").order("created_at",{ascending:false}).limit(100),
+      db.from("products").select("id,title,category,price_amount,active,stock_quantity").order("created_at",{ascending:false}).limit(100)
+    ]);
+    const err=[r.error,p.error,c.error].find(Boolean);
+    if(err){notice("Database query failed: "+err.message+" — check that schema.sql is applied and this account is listed in admin_members.");return}
+    cache={requests:r.data||[],projects:p.data||[],products:c.data||[]};
+    $("requestBadge").textContent=cache.requests.filter(x=>x.status==="new").length;
+    $("metrics").innerHTML=[["OPEN ENQUIRIES",cache.requests.filter(x=>!["rejected","converted"].includes(x.status)).length],["PROJECT LISTINGS",cache.projects.length],["ACTIVE COMPONENTS",cache.products.filter(x=>x.active).length],["LOW STOCK",cache.products.filter(x=>Number(x.stock_quantity||0)<5).length]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
+    renderView();
+  }
+  function renderView(){
+    const titles={overview:"Overview",requests:"Project enquiries",projects:"Project catalogue",products:"Component catalogue"};
+    $("viewTitle").textContent=titles[view];$("tableTitle").textContent={overview:"Recent project enquiries",requests:"All project enquiries",projects:"Manage project listings",products:"Manage components"}[view];
+    let html="";
+    if(view==="overview"||view==="requests"){
+      const rows=cache.requests.slice(0,view==="overview"?8:100);
+      html=rows.length?'<table><thead><tr><th>REFERENCE</th><th>CUSTOMER / PROJECT</th><th>CATEGORY</th><th>RECEIVED</th><th>STATUS</th></tr></thead><tbody>'+rows.map(x=>'<tr><td><b>'+escapeHtml(x.reference)+'</b></td><td>'+escapeHtml(x.customer_name)+'<small>'+escapeHtml(x.title)+' · '+escapeHtml(x.email)+'</small></td><td>'+escapeHtml(x.category)+'</td><td>'+new Date(x.created_at).toLocaleDateString()+'</td><td><select class="status-select" data-request="'+x.id+'">'+["new","reviewing","quoted","revision_requested","approved","rejected","converted"].map(s=>'<option '+(s===x.status?"selected":"")+'>'+s+'</option>').join("")+'</select></td></tr>').join("")+'</tbody></table>':'<div class="empty">No enquiries yet. New customer requests will appear here.</div>';
+    }else{
+      const arr=view==="projects"?cache.projects:cache.products;
+      html=arr.length?'<table><thead><tr><th>NAME</th><th>CATEGORY</th><th>'+(view==="projects"?"PUBLISHED":"PRICE / STOCK")+'</th><th>VISIBILITY</th></tr></thead><tbody>'+arr.map(x=>'<tr><td><b>'+escapeHtml(x.title)+'</b></td><td>'+escapeHtml(x.category)+'</td><td>'+(view==="projects"?"—":money(x.price_amount)+"<small>Stock: "+Number(x.stock_quantity||0)+"</small>")+'</td><td><label style="display:flex;align-items:center;gap:8px;margin:0"><input style="width:auto" type="checkbox" data-toggle="'+view+'" data-id="'+x.id+'" '+((view==="projects"?x.published:x.active)?"checked":"")+'> '+((view==="projects"?x.published:x.active)?"Visible":"Hidden")+'</label></td></tr>').join("")+'</tbody></table>':'<div class="empty">No records yet. Add catalogue records through the Supabase dashboard for now.</div>';
+    }
+    $("tableArea").innerHTML=html;
+    document.querySelectorAll("[data-request]").forEach(el=>el.onchange=async()=>{const {error}=await db.from("project_requests").update({status:el.value}).eq("id",el.dataset.request);if(error){notice(error.message);return}notice("Enquiry status updated.");loadData()});
+    document.querySelectorAll("[data-toggle]").forEach(el=>el.onchange=async()=>{const table=el.dataset.toggle==="projects"?"projects":"products",field=el.dataset.toggle==="projects"?"published":"active";const {error}=await db.from(table).update({[field]:el.checked}).eq("id",el.dataset.id);if(error){notice(error.message);el.checked=!el.checked;return}loadData()});
+  }
+  document.querySelectorAll("[data-view]").forEach(b=>b.onclick=()=>{view=b.dataset.view;document.querySelectorAll("[data-view]").forEach(x=>x.classList.toggle("active",x===b));renderView()});
+  $("refresh").onclick=loadData;
+  $("loginForm").onsubmit=async e=>{e.preventDefault();if(!db){message("Supabase is not configured. Follow the setup instructions in README.md.");return}const f=new FormData(e.target);const {data,error}=await db.auth.signInWithPassword({email:f.get("email"),password:f.get("password")});if(error){message(error.message);return}const {data:allowed,error:roleError}=await db.from("admin_members").select("role").eq("user_id",data.user.id).maybeSingle();if(roleError||!allowed){await db.auth.signOut();message("This account is not authorised for the admin workspace.");return}showDashboard(data.user)};
+  $("signOut").onclick=async()=>{await db.auth.signOut();location.reload()};
+  $("adminLink");
+  if(!configured){setConnected(false);message("Admin backend not configured yet.");notice("Setup required: create supabase-config.js from supabase-config.example.js, apply the SQL schema and bootstrap your first admin. No insecure local password is provided.");$("loginPanel").hidden=false}
+  else if(!window.supabase){message("Supabase client failed to load. Check your connection.");setConnected(false)}
+  else{db=window.supabase.createClient(cfg.url,cfg.anonKey);setConnected(true);db.auth.getSession().then(async({data})=>{if(data.session){const {data:role}=await db.from("admin_members").select("role").eq("user_id",data.session.user.id).maybeSingle();if(role)showDashboard(data.session.user);else await db.auth.signOut()}})}
+})();
