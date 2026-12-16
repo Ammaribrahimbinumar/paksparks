@@ -99,3 +99,30 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
  .brand small{font-size:6px;letter-spacing:.7px}
  .header-actions .cart-btn{padding:6px}
 }
+
+
+/* PakSpark motion system */
+@keyframes ps-loader-spin{to{transform:rotate(360deg)}}
+@keyframes ps-loader-pulse{0%,100%{transform:scale(.96);opacity:.72}50%{transform:scale(1.04);opacity:1}}
+@keyframes ps-loader-scan{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
+.brand-loader{position:fixed;inset:0;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:radial-gradient(ellipse at center,#32134d 0%,#12091e 42%,#07050d 100%);transition:opacity .55s ease,visibility .55s ease}
+.brand-loader:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c58bff0c 1px,transparent 1px),linear-gradient(90deg,#c58bff0c 1px,transparent 1px);background-size:42px 42px;mask-image:radial-gradient(ellipse at center,#000,transparent 75%)}
+.brand-loader img{position:relative;width:104px;height:104px;object-fit:contain;filter:drop-shadow(0 0 24px #c58bff99);animation:ps-loader-pulse 2s ease-in-out infinite}
+.loader-orbit{position:absolute;width:150px;height:150px;border:1px solid #d69cff77;border-right-color:transparent;border-radius:50%;animation:ps-loader-spin 2.6s linear infinite;box-shadow:0 0 25px #a855f722}
+.loader-word{position:relative;color:#f5eaff;font:700 19px 'Space Grotesk',sans-serif;letter-spacing:5px;text-align:center}
+.loader-word span{display:block;margin-top:8px;color:#bd9bd5;font:600 8px 'DM Sans',sans-serif;letter-spacing:2px}
+.loader-track{position:relative;width:170px;height:2px;overflow:hidden;background:#57376d;border-radius:4px}
+.loader-track i{display:block;width:45%;height:100%;background:linear-gradient(90deg,#b66cff,#ff55d8);box-shadow:0 0 12px #d69cff;animation:ps-loader-scan 1.35s ease-in-out infinite}
+.brand-loader.loader-out{opacity:0;visibility:hidden;pointer-events:none}
+.reveal-ready{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.reveal-ready.is-visible{opacity:1;transform:translateY(0)}
+.project-card,.product-card,.rc-garage-grid article{will-change:transform;transition:transform .32s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .3s}
+.project-card:hover,.product-card:hover{transform:translateY(-8px) scale(1.012)}
+.project-image img,.product-image img{transition:transform .65s cubic-bezier(.2,.7,.2,1),filter .4s}
+.project-card:hover .project-image img,.product-card:hover .product-image img{transform:scale(1.075);filter:saturate(1.15)}
+.hero-chip{animation:ps-chip-float 7s ease-in-out infinite}
+.orbit-a{animation:ps-orbit-turn 28s linear infinite}
+.orbit-b{animation:ps-orbit-turn 36s linear infinite reverse}
+@keyframes ps-chip-float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -12px;rotate:1deg}}
+@keyframes ps-orbit-turn{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){.brand-loader img,.loader-orbit,.loader-track i,.hero-chip,.orbit-a,.orbit-b{animation:none!important}.reveal-ready{opacity:1;transform:none;transition:none}.project-card,.product-card{transition:none}}
