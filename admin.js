@@ -30,7 +30,7 @@
     try{await ensureAdvancedProjects()}catch(err){notice("Could not add the two missing projects: "+(err.message||"Check database permissions and run the advanced-projects SQL migration."));}
 
     const [r,p,c,o,l]=await Promise.all([
-      db.from("project_requests").select("id,reference,customer_name,email,title,category,status,created_at").order("created_at",{ascending:false}).limit(100),
+      db.from("project_requests").select("id,reference,customer_name,email,phone,country,institution,title,category,requirements,budget,requested_delivery,status,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("projects").select("id,title,category,published,image_path,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("products").select("id,title,category,price_amount,active,stock_quantity,image_path").order("created_at",{ascending:false}).limit(100),
       db.from("orders").select("id,order_number,customer_name,email,phone,country,city,address,postal_code,total,currency,payment_status,status,created_at").order("created_at",{ascending:false}).limit(100),
