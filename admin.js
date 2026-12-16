@@ -29,15 +29,16 @@
     notice("");
     try{await ensureAdvancedProjects()}catch(err){notice("Could not add the two missing projects: "+(err.message||"Check database permissions and run the advanced-projects SQL migration."));}
 
-    const [r,p,c,o]=await Promise.all([
+    const [r,p,c,o,l]=await Promise.all([
       db.from("project_requests").select("id,reference,customer_name,email,title,category,status,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("projects").select("id,title,category,published,image_path,created_at").order("created_at",{ascending:false}).limit(100),
       db.from("products").select("id,title,category,price_amount,active,stock_quantity,image_path").order("created_at",{ascending:false}).limit(100),
-      db.from("orders").select("id,order_number,customer_name,email,phone,country,city,address,total,currency,payment_status,status,created_at").order("created_at",{ascending:false}).limit(100)
+      db.from("orders").select("id,order_number,customer_name,email,phone,country,city,address,postal_code,total,currency,payment_status,status,created_at").order("created_at",{ascending:false}).limit(100),
+      db.from("order_lines").select("id,order_id,description,quantity,unit_price,line_total").order("id",{ascending:true})
     ]);
     const err=[r.error,p.error,c.error,o.error].find(Boolean);
     if(err){notice("Database query failed: "+err.message+" — check that schema.sql is applied and this account is listed in admin_members.");return}
-    cache={requests:r.data||[],projects:p.data||[],products:c.data||[],orders:o.data||[]};
+    cache={requests:r.data||[],projects:p.data||[],products:c.data||[],orders:o.data||[],orderLines:l.data||[]};
     $("requestBadge").textContent=cache.requests.filter(x=>x.status==="new").length;
     $("metrics").innerHTML=[["OPEN ENQUIRIES",cache.requests.filter(x=>!["rejected","converted"].includes(x.status)).length],["PROJECT LISTINGS",cache.projects.length],["ACTIVE COMPONENTS",cache.products.filter(x=>x.active).length],["LOW STOCK",cache.products.filter(x=>Number(x.stock_quantity||0)<5).length],["ORDERS",cache.orders.length]].map(x=>'<div class="metric"><small>'+x[0]+'</small><strong>'+x[1]+'</strong></div>').join("");
     renderView();
