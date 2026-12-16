@@ -41,10 +41,14 @@ Deno.serve(async (req) => {
       p_items: body.items,
     });
     if (error) {
-      console.error("Order creation failed:", error.message);
-      return reply({ error: error.message.includes("Insufficient stock") || error.message.includes("unavailable")
+      console.error("Order creation failed:", error.message, error.code, error.details, error.hint);
+      const message = error.message || "Unknown database error";
+      const friendly = message.includes("Insufficient stock") || message.includes("unavailable")
         ? "One or more items are unavailable or out of stock. Please refresh your cart."
-        : "We could not create your order. Please check your details and try again." }, 400);
+        : message.includes("Invalid order details") || message.includes("Invalid item")
+        ? "Some order details are invalid. Check your name, email, phone, address and cart quantities."
+        : "Order database error. Please contact PakSpark support.";
+      return reply({ error: friendly, diagnostic: message, code: error.code || null }, 400);
     }
     return reply({ ok: true, ...data });
   } catch (error) {
