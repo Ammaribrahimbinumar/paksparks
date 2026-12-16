@@ -5,3 +5,42 @@
 .product-image img{object-fit:contain;background:#fff;padding:12px}
 .product-image{background:#fff}
 @media(max-width:760px){.currency-control{flex:1;justify-content:flex-start}.currency-control select{flex:1;min-width:0}}
+
+/* PakSpark purple cyberpunk visual system */
+:root{--bg:#090612;--panel:#130d20;--line:#38234f;--text:#f6efff;--muted:#b0a0c6;--cyan:#c58bff;--blue:#8b5cf6;--lime:#f0a6ff;--pink:#ff55d8}
+body{background:#090612;color:#f6efff}
+.announcement{background:#130b20;color:#c8b5dc;border-color:#38234f}
+.announcement span{color:#ff55d8}
+.header{background:#0b0712ee;border-color:#38234f;backdrop-filter:blur(18px)}
+.brand-logo{width:43px;height:43px;object-fit:contain;filter:drop-shadow(0 0 12px #c58bff55)}
+.brand>span:last-child>span{color:#d7a6ff}
+.hero{background:radial-gradient(ellipse at 78% 38%,#8b35c84a 0,transparent 45%),radial-gradient(ellipse at 12% 85%,#481b7444 0,transparent 42%),#090612}
+.hero-grid{background-image:linear-gradient(#c58bff12 1px,transparent 1px),linear-gradient(90deg,#c58bff12 1px,transparent 1px)}
+.hero-chip{border-color:#d68cff99;box-shadow:0 25px 90px #b34dff2b,inset 0 0 38px #c58bff25}
+.orbit{border-color:#c58bff66}
+.hero h1 em,h1 em,h2 em{color:#d69cff;text-shadow:0 0 28px #b54cff42}
+.btn-primary{background:linear-gradient(110deg,#b66cff,#e05bdb);color:#16091f;box-shadow:0 8px 32px #bd58ff36}
+.btn-primary:hover{background:linear-gradient(110deg,#d29aff,#ff8be9)}
+.chip.active,.chip:hover{background:#c58bff18;border-color:#c58bff;color:#e1baff}
+.project-card:hover,.product-card:hover{border-color:#c58bff99;box-shadow:0 18px 50px #7d35bd22}
+.product-price,.stock{color:#d69cff}
+.feature-band,.student-band{background:linear-gradient(120deg,#21112e,#140d25);border-color:#48275f}
+.pcb-board{background:linear-gradient(135deg,#42204f,#171127);border-color:#d68cff88}
+.tool-card,.project-card,.product-card,.faq-list details,.request-form,.modal-card,.cart-drawer{background:#140e20;border-color:#38234f}
+.stats{background:#100a19;border-color:#38234f}
+.footer{background:#08050e;border-color:#38234f}
+.footer-bottom{border-color:#38234f}
+.currency-control{color:#d69cff}
+.currency-control select{background:#140e20;border-color:#593773;color:#f6efff}
+.fx-note{color:#aa96c1}
+.request-form input:focus,.request-form select:focus,.request-form textarea:focus{border-color:#c58bff;box-shadow:0 0 0 3px #c58bff18}
+.cart-btn b{background:#d69cff;color:#17091f}
+.rc-garage-section{background:radial-gradient(ellipse at 15% 20%,#63218b22,transparent 55%)}
+.rc-garage-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:34px}
+.rc-garage-grid article{padding:26px;background:#140e20;border:1px solid #38234f;border-radius:12px;min-height:190px}
+.rc-garage-grid h3{font:600 18px var(--display);margin:18px 0 8px}.rc-garage-grid p{font-size:13px;color:#b0a0c6;line-height:1.7;margin:0}
+.rc-icon{font-size:28px;color:#d69cff;text-shadow:0 0 20px #c58bff66}
+.rc-callout{margin-top:18px;padding:22px 26px;border:1px solid #6c3c87;border-radius:12px;background:linear-gradient(100deg,#29143a,#171024);display:flex;align-items:center;justify-content:space-between;gap:22px}
+.rc-callout div{display:grid;gap:5px}.rc-callout b{color:#f1d9ff}.rc-callout span{font-size:13px;color:#bba9cc}
+@media(max-width:850px){.rc-garage-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.rc-garage-grid{grid-template-columns:1fr}.rc-callout{align-items:flex-start;flex-direction:column}}
