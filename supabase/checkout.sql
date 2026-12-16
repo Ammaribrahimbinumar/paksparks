@@ -42,7 +42,7 @@ begin
     end if;
     v_qty := (v_item->>'quantity')::integer;
     select * into v_product from public.products
-      where id = (v_item->>'sku')::uuid and active = true
+      where sku = (v_item->>'sku') and active = true
       for update;
     if not found then raise exception 'A product is unavailable'; end if;
     if v_product.stock_quantity < v_qty then
@@ -66,7 +66,7 @@ begin
   for v_item in select value from jsonb_array_elements(p_items) loop
     v_qty := (v_item->>'quantity')::integer;
     select * into v_product from public.products
-      where id = (v_item->>'sku')::uuid and active = true
+      where sku = (v_item->>'sku') and active = true
       for update;
     if v_product.stock_quantity < v_qty then raise exception 'Stock changed; please retry'; end if;
     insert into public.order_lines(order_id, product_id, description, quantity, unit_price, line_total)
