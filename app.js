@@ -27,7 +27,16 @@ const products=[
 ['bread','Solderless Breadboard & Jumper Kit','Components',390,'Reusable prototyping board with jumper wires for solder-free experiments.','https://m.media-amazon.com/images/I/71zKYb6M4KL._SL1000_.jpg'],
 ['rc-chassis','2WD RC Car Chassis Kit','RC Car Parts',1250,'Acrylic two-wheel-drive chassis with geared motors, wheels and caster. Exact kit contents vary.','https://i.ebayimg.com/images/g/WaMAAeSwDDZpXfkL/s-l960.jpg'],
 ['dc-motor','TT Yellow Gear Motor Pair','RC Car Parts',550,'Low-voltage geared DC motors commonly used in small RC car builds.','https://i.bosity.com/combo_product_img/278/19392454/image.jpg'],
-['battery-holder','4×AA Battery Holder','RC Car Parts',180,'Battery holder with leads for low-voltage educational car projects.','https://static.rapidonline.com/catalogueimages/product/18/25/s18-2591p01wc.jpg']
+['battery-holder','4×AA Battery Holder','RC Car Parts',180,'Battery holder with leads for low-voltage educational car projects.','https://static.rapidonline.com/catalogueimages/product/18/25/s18-2591p01wc.jpg'],
+
+['rc-radio','2.4 GHz RC Transmitter + Receiver','RC Electronics',4850,'Entry-level radio control set. Confirm channel count, receiver compatibility and failsafe features before use.','https://m.media-amazon.com/images/I/61cZ7fY0KXL._AC_SL1200_.jpg'],
+['rc-receiver','2.4 GHz 6-Channel Receiver','RC Electronics',2450,'Receiver for compatible hobby transmitters. Match protocol and voltage before purchase.','https://m.media-amazon.com/images/I/61cZ7fY0KXL._AC_SL1200_.jpg'],
+['brushed-esc','Brushed Motor ESC 20A','RC Electronics',1850,'Electronic speed controller for compatible brushed DC motors. Verify current rating and battery chemistry.','https://m.media-amazon.com/images/I/61y8fRk8xGL._AC_SL1200_.jpg'],
+['rc-motor','540 Brushed RC Motor','RC Car Parts',2200,'Brushed motor for suitable hobby RC platforms. Check mounting, voltage and gearing.','https://m.media-amazon.com/images/I/61fVJ8f7QJL._AC_SL1200_.jpg'],
+['rc-battery','7.4V 2S RC Battery Pack','RC Batteries',3200,'Rechargeable 2-cell pack listing. Use only with a compatible ESC and balance charger; confirm chemistry and connector.','https://m.media-amazon.com/images/I/71zKYb6M4KL._SL1000_.jpg'],
+['balance-charger','2S/3S Balance Charger','RC Batteries',3900,'Balance charger for supported lithium RC packs. Match the charger to the exact battery chemistry.','https://m.media-amazon.com/images/I/61y8fRk8xGL._AC_SL1200_.jpg'],
+['rc-wheel','RC Car Wheel & Tyre Pair','RC Car Parts',950,'Replacement wheel and tyre pair. Check axle diameter and wheel hex size.','https://i.ebayimg.com/images/g/WaMAAeSwDDZpXfkL/s-l960.jpg'],
+['rc-upgrade','RC Car LED Light & Upgrade Kit','RC Car Parts',780,'Low-voltage LED accessory kit for compatible RC builds. Confirm operating voltage before wiring.','https://i.ebayimg.com/images/g/WaMAAeSwDDZpXfkL/s-l960.jpg']
 ];
 let activeCurrency=localStorage.getItem('ps_currency')||'PKR';
 let fxRates={PKR:1};
