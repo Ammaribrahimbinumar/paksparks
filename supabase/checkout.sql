@@ -18,7 +18,7 @@ set search_path = public
 as $$
 declare
   v_order_id uuid := gen_random_uuid();
-  v_order_number text := 'PS-' || to_char(now() at time zone 'utc','YYYYMMDD') || '-' || upper(substr(encode(gen_random_bytes(4),'hex'),1,8));
+  v_order_number text := 'PS-' || to_char(now() at time zone 'utc','YYYYMMDD') || '-' || upper(substr(replace(gen_random_uuid()::text,'-',''),1,8));
   v_item jsonb;
   v_product public.products%rowtype;
   v_qty integer;
