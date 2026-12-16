@@ -1,0 +1,26 @@
+-- Initial PakSpark catalogue. Prices are sample PKR values; verify before selling.
+insert into public.products(sku,title,category,description,price_amount,currency,stock_quantity,active,image_path) values
+('esp32','ESP32 Development Board','Development Boards','Wi-Fi and Bluetooth-capable development board. Board revision may vary.',1450,'PKR',10,true,'https://www.berrybase.de/media/35/42/0c/1729432870/ESP32NodeMCUDevelopmentBoard-207302.webp?ts=1750832171'),
+('uno','Arduino Uno Compatible','Development Boards','Beginner-friendly ATmega328P-compatible controller board.',1250,'PKR',10,true,'https://abra-electronics.com/images/detailed/77/Arduino_Uno__62767.jpg'),
+('nano','Arduino Nano Compatible','Development Boards','Compact development board for embedded prototypes.',950,'PKR',10,true,'https://www.berrybase.de/media/35/42/0c/1729432870/ESP32NodeMCUDevelopmentBoard-207302.webp?ts=1750832171'),
+('pico','Raspberry Pi Pico','Development Boards','RP2040 microcontroller board for embedded learning.',1800,'PKR',8,true,'https://probots.co.in/pub/media/catalog/product/cache/d8ddd0f9b0cd008b57085cd218b48832/r/a/raspberry_pi_pico_microcontroller_development_board_1_.jpg'),
+('hc','HC-SR04 Ultrasonic Sensor','Sensors','Ultrasonic distance measurement module.',350,'PKR',20,true,'https://rapidroboticsaustralia.com/cdn/shop/files/HC-SR04Module_3083482b-663a-4f32-b909-4c2e60898439.jpg?v=1726877831'),
+('pir','PIR Motion Sensor Module','Sensors','Passive infrared motion detection module.',280,'PKR',15,true,'https://thepihut.com/cdn/shop/products/pir-motion-sensor-module-the-pi-hut-100283-32567658643651_1000x.jpg?v=1646290270'),
+('dht','DHT11 Temperature & Humidity Sensor','Sensors','Digital environmental sensor module.',420,'PKR',15,true,'https://thepihut.com/cdn/shop/products/dht11-temperature-humidity-sensor-waveshare-wav-9535-15620078174270_800x.jpg?v=1646589614'),
+('rfid','RFID-RC522 Reader Module','Sensors','RFID reader module for access-control learning prototypes.',650,'PKR',12,true,'https://electroboat.in/uploads/media/2024/original.jpg'),
+('driver','L298N Dual Motor Driver','Modules','Dual H-bridge motor driver for small RC car and DC motor projects.',550,'PKR',12,true,'https://cdn.awsli.com.br/800x800/573/573703/produto/31730124/cc55034b90.jpg'),
+('servo','SG90 Micro Servo Motor','Modules','9g positional servo for small RC mechanisms.',480,'PKR',12,true,'https://unitronic-online.com/web/image/product.product/11151/image_1024/%5BSG90%5D%20Servomotor%20SG90%20180%20Grados%201.3kg?unique=2350359'),
+('relay','4-Channel Relay Module','Modules','Relay interface board. Mains work requires qualified safety practices.',720,'PKR',8,true,'https://cdn.awsli.com.br/800x800/573/573703/produto/31730124/cc55034b90.jpg'),
+('bread','Solderless Breadboard & Jumper Kit','Components','Reusable prototyping board with jumper wires.',390,'PKR',20,true,'https://m.media-amazon.com/images/I/71zKYb6M4KL._SL1000_.jpg'),
+('rc-chassis','2WD RC Car Chassis Kit','RC Car Parts','Acrylic two-wheel-drive chassis kit.',1250,'PKR',6,true,'https://i.ebayimg.com/images/g/WaMAAeSwDDZpXfkL/s-l960.jpg'),
+('dc-motor','TT Yellow Gear Motor Pair','RC Car Parts','Low-voltage geared DC motor pair.',550,'PKR',10,true,'https://i.bosity.com/combo_product_img/278/19392454/image.jpg'),
+('battery-holder','4×AA Battery Holder','RC Car Parts','Battery holder with leads for low-voltage projects.',180,'PKR',20,true,'https://static.rapidonline.com/catalogueimages/product/18/25/s18-2591p01wc.jpg'),
+('rc-radio','2.4 GHz RC Transmitter + Receiver','RC Electronics','Entry-level radio control set. Check receiver compatibility.',4850,'PKR',3,true,'https://m.media-amazon.com/images/I/61cZ7fY0KXL._AC_SL1200_.jpg'),
+('rc-receiver','2.4 GHz 6-Channel Receiver','RC Electronics','Receiver for compatible hobby transmitters.',2450,'PKR',4,true,'https://m.media-amazon.com/images/I/61cZ7fY0KXL._AC_SL1200_.jpg'),
+('brushed-esc','Brushed Motor ESC 20A','RC Electronics','Electronic speed controller for compatible brushed motors.',1850,'PKR',5,true,'https://m.media-amazon.com/images/I/61y8fRk8xGL._AC_SL1200_.jpg'),
+('rc-motor','540 Brushed RC Motor','RC Car Parts','Brushed motor for suitable hobby RC platforms.',2200,'PKR',4,true,'https://m.media-amazon.com/images/I/61fVJ8f7QJL._AC_SL1200_.jpg'),
+('rc-battery','7.4V 2S RC Battery Pack','RC Batteries','2-cell rechargeable RC battery pack.',3200,'PKR',4,true,'https://m.media-amazon.com/images/I/71zKYb6M4KL._SL1000_.jpg'),
+('balance-charger','2S/3S Balance Charger','RC Batteries','Balance charger for supported lithium RC packs.',3900,'PKR',3,true,'https://m.media-amazon.com/images/I/61y8fRk8xGL._AC_SL1200_.jpg'),
+('rc-wheel','RC Car Wheel & Tyre Pair','RC Car Parts','Replacement wheel and tyre pair.',950,'PKR',8,true,'https://i.ebayimg.com/images/g/WaMAAeSwDDZpXfkL/s-l960.jpg'),
+('rc-upgrade','RC Car LED Light & Upgrade Kit','RC Car Parts','Low-voltage LED accessory kit for compatible RC builds.',780,'PKR',8,true,'https://i.ebayimg.com/images/g/WaMAAeSwDDZpXfkL/s-l960.jpg')
+on conflict(sku) do update set title=excluded.title,category=excluded.category,description=excluded.description,price_amount=excluded.price_amount,currency=excluded.currency,image_path=excluded.image_path;
