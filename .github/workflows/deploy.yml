@@ -21,6 +21,8 @@ jobs:
         run: test -s index.html && test -s styles.css && test -s app.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
       - uses: actions/upload-pages-artifact@v3
         with:
           path: .
