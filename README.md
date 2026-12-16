@@ -5,12 +5,12 @@ PakSpark is a South Asia-focused electronics project library, component catalogu
 
 ## What is in the repository
 - Responsive storefront with project categories, component search, sorting and a browser-local build list.
-- Student-scale project briefs: RC cars, solar-powered models, beginner circuits, Arduino games and compact audio builds. Complex robot arms and autonomous robot projects are intentionally excluded from the student library.
+- Project briefs and development support spanning electronics, embedded systems, IoT, automation, robotics, renewable energy, audio, PCB design and multidisciplinary final-year university prototypes.
 - Engineering calculators: Ohm's law, LED resistor and voltage divider.
 - Custom project enquiry form.
 - Cyberpunk-inspired graphite / electric cyan / ultraviolet visual system.
 - Currency selector for PKR, USD, GBP, EUR, AED, INR, BDT, LKR and NPR, with indicative live conversion from PKR.
-- Product-specific photographs for common hobby components and RC car parts.
+- Product imagery for development boards, sensors, modules, prototyping materials and engineering components.
 - Separate administrator workspace at `/admin.html`.
 - Supabase starter schema, authenticated admin dashboard and server-side enquiry intake function.
 - GitHub Actions deployment to GitHub Pages.
