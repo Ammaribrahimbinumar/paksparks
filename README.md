@@ -5,10 +5,12 @@ PakSpark is a South Asia-focused electronics project library, component catalogu
 
 ## What is in the repository
 - Responsive storefront with project categories, component search, sorting and a browser-local build list.
-- Project briefs for robotics, solar, audio, digital logic and IoT.
+- Student-scale project briefs: RC cars, solar-powered models, beginner circuits, Arduino games and compact audio builds. Complex robot arms and autonomous robot projects are intentionally excluded from the student library.
 - Engineering calculators: Ohm's law, LED resistor and voltage divider.
 - Custom project enquiry form.
 - Cyberpunk-inspired graphite / electric cyan / ultraviolet visual system.
+- Currency selector for PKR, USD, GBP, EUR, AED, INR, BDT, LKR and NPR, with indicative live conversion from PKR.
+- Product-specific photographs for common hobby components and RC car parts.
 - Separate administrator workspace at `/admin.html`.
 - Supabase starter schema, authenticated admin dashboard and server-side enquiry intake function.
 - GitHub Actions deployment to GitHub Pages.
@@ -51,7 +53,7 @@ Public URL: https://ammaribrahimbinumar.github.io/paksparks/
 ## Important production limitations
 This is not yet a complete e-commerce platform:
 - Cart and checkout remain a front-end demo. No order is created and no payment is collected.
-- Catalogue seed data and displayed prices are illustrative; verify stock, supplier prices, taxes and delivery before accepting payment.
+- Catalogue seed data and displayed prices are illustrative; verify stock, supplier prices, taxes and delivery before accepting payment. Currency conversion is indicative and depends on an external exchange-rate feed; final quotations should always be issued in the agreed transaction currency. Product photos are sourced from external supplier/listing pages and should be replaced with owned or licensed images before commercial launch.
 - File attachments are not enabled.
 - Quote generation, customer portal, stock reservation, shipment tracking and payment webhooks need implementation and testing.
 - University names on the storefront are prospective programme targets, not confirmed partners.
