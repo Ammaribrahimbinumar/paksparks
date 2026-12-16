@@ -16,29 +16,29 @@ PakSpark is a South Asia-focused electronics project library, component catalogu
 - GitHub Actions deployment to GitHub Pages.
 
 ## Admin workspace setup (required before real use)
-The admin page is a real Supabase Auth client, not a hard-coded demo password. It will not accept a login until the backend is configured.
+The admin page uses Supabase Auth and does not contain a shared demo password.
 
 1. Create a Supabase project.
-2. Open the SQL Editor and run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, `supabase/projects-seed.sql`, then `supabase/checkout.sql`.
-3. Create your own user in Supabase Authentication (invite or sign up using your verified business email).
-4. Copy that user's Auth UID. Run `supabase/admin-bootstrap.sql` after replacing the placeholder UUID. This grants the first admin role. Keep this step private and never expose service credentials.
-5. Set the project URL and anon/publishable key in `supabase-config.js` for local testing. For GitHub Pages, open repository Settings → Secrets and variables → Actions → Variables and add `SUPABASE_URL` and `SUPABASE_ANON_KEY`; the deployment workflow writes the public client config at build time. The anon key is public by design; RLS protects database access.
-6. Deploy the enquiry Edge Function:
+2. In the Supabase SQL Editor, run these files in order: `supabase/schema.sql`, `supabase/catalogue-seed.sql`, `supabase/projects-seed.sql`, then `supabase/checkout.sql`.
+3. Create your administrator user in Supabase Authentication.
+4. Copy the user's Auth UID and run `supabase/admin-bootstrap.sql` after replacing its placeholder UUID.
+5. For GitHub Pages, open repository Settings → Secrets and variables → Actions → Variables. Add `SUPABASE_URL` and `SUPABASE_ANON_KEY`. The deployment workflow injects these public client settings at build time. For local testing, set the same values in `supabase-config.js`.
+6. Install the Supabase CLI, log in and link this project. Deploy both Edge Functions:
    ```sh
    supabase functions deploy submit-request --no-verify-jwt
+   supabase functions deploy create-order --no-verify-jwt
    ```
-   The function uses the project's server-side `SUPABASE_SERVICE_ROLE_KEY` environment variable; do not place it in any frontend file.
-7. Deploy both Edge Functions: `supabase functions deploy submit-request --no-verify-jwt` and `supabase functions deploy create-order --no-verify-jwt`.\n8. Open `/admin.html`, sign in and confirm the dashboard loads.
+   The functions use the server-side `SUPABASE_SERVICE_ROLE_KEY`. Never put that key in frontend code or GitHub Pages.
+7. Open `/admin.html`, sign in and verify the dashboard.
 
-### Admin capabilities currently implemented
-- Supabase email/password sign-in and admin-membership check.
-- Overview metrics and recent enquiry queue.
-- Update enquiry workflow status.\n- View customer orders and update fulfilment status.\n- Create transactional guest orders through a server-side function; stock is validated and decremented atomically.
-- View project and component catalogue records.
-- Publish/unpublish projects and activate/deactivate components.
-- Refresh live data from Supabase.
+### Admin capabilities
+- Supabase email/password authentication and admin-membership checks.
+- Enquiry queue, status updates and overview metrics.
+- Product/project creation, listing visibility controls and stock visibility.
+- Customer order list and fulfilment-status updates.
+- Server-side guest checkout with stock validation and atomic stock decrement.
 
-Editing existing catalogue records, quote builder/PDF generation and customer accounts are not yet implemented. Admin can add records and change listing visibility. Customer accounts, online card payments, payment webhooks, courier integrations and shipment tracking are not implemented. Checkout currently creates a manual-payment order request only.
+Existing catalogue record editing, quotation/PDF generation, customer accounts, online card payments, payment webhooks, courier integrations and shipment tracking are not implemented. Checkout creates manual-payment orders only; no payment is collected online.
 
 ## Enquiry intake
 When `supabase-config.js` is configured, the storefront posts enquiries to the `submit-request` Edge Function. The function validates required fields and inserts a request server-side. Without configuration, the form remains in clearly labelled local demo mode and records are not visible in the admin dashboard.
