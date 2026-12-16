@@ -114,3 +114,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d69c
 .upload-field input{font-size:10px;padding:7px;background:#100b1c;max-width:100%;border:0}
 .catalog-create button:disabled{opacity:.55;cursor:wait}
 @media(max-width:600px){.catalog-thumb{width:46px;height:40px}.catalog-create{grid-template-columns:1fr}}
+
+.row-image-upload{display:block;margin-top:5px;color:#d6b4f4;font-size:9px;cursor:pointer}
+.row-image-upload input{display:block;width:150px;max-width:100%;padding:3px;margin-top:3px;font-size:9px}
+.catalog-thumb{margin-bottom:3px}
