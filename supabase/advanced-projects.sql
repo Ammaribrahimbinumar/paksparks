@@ -27,7 +27,19 @@ values
 'Detect vehicle density using a camera or sensors and dynamically adjust signal timing. Optional extensions include emergency-vehicle priority, vehicle counting and a monitoring dashboard. This is a laboratory demonstrator, not equipment for controlling public-road signals.',
 '{"detection":"Camera-based vehicle detection or sensor counting","control":"Adaptive signal timing","extensions":"Emergency priority and live dashboard","safety":"Tabletop demonstrator only"}'::jsonb,
 '["Raspberry Pi or laptop","Camera","Arduino/ESP32 or relay driver","LED traffic signals","Miniature road model","Toy vehicles"]'::jsonb,
-'Advanced',42,null,'PKR',true,true,'https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/120/949/datas/original.jpeg')
+'Advanced',42,null,'PKR',true,true,'https://d112y698adiu2z.cloudfront.net/photos/production/software_photos/004/120/949/datas/original.jpeg'),
+('ai-face-attendance','AI-Powered Face Recognition Attendance System','AI & Computing',
+'Build a consent-based attendance kiosk using face recognition, timestamped records and a local dashboard.',
+'Create a Raspberry Pi or PC-based attendance prototype that detects and recognizes enrolled participants, records timestamps and displays attendance on a local dashboard. Use informed consent for enrolment, provide a non-biometric attendance alternative, restrict access to records, and define secure retention and deletion procedures.',
+'{"platform":"Raspberry Pi 4/5 or laptop","vision":"Face detection and matching for enrolled users","attendance":"Timestamped attendance records and local dashboard","privacy":"Informed opt-in, non-biometric alternative, access controls and retention/deletion policy","extensions":"Liveness checks and CSV export"}'::jsonb,
+'["Raspberry Pi 4/5 or laptop","Camera module or USB webcam","Display","Optional buzzer","Local database and storage","Regulated power supply"]'::jsonb,
+'Advanced',42,null,'PKR',true,true,'assets/catalog/rfid.svg'),
+('smart-dustbin','Smart Dustbin with Automatic Lid & Fill-Level Monitoring','Smart Cities & Automation',
+'Build a touch-free dustbin with automatic lid operation and fill-level monitoring.',
+'Use an ultrasonic sensor to detect a nearby hand and open the lid with a servo. A second sensor measures the waste level; an ESP32 can optionally send a full-bin alert to a local or mobile dashboard.',
+'{"lid":"Touch-free automatic opening and closing","sensing":"Ultrasonic hand detection and fill-level measurement","controller":"Arduino Uno or ESP32","extensions":"OLED status, buzzer alert and IoT dashboard"}'::jsonb,
+'["Arduino Uno or ESP32","Two ultrasonic sensors","SG90 servo or suitable geared actuator","Small bin with hinged lid","Optional OLED display or buzzer"]'::jsonb,
+'Beginner',14,null,'PKR',true,true,'assets/catalog/hc.svg')
 on conflict(slug) do update set
 title=excluded.title,category=excluded.category,summary=excluded.summary,description=excluded.description,
 specifications=excluded.specifications,bom=excluded.bom,difficulty=excluded.difficulty,
