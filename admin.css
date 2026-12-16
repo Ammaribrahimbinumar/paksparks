@@ -107,3 +107,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #d69c
 @keyframes ps-chip-float{0%,100%{translate:0 0;rotate:-1deg}50%{translate:0 -12px;rotate:1deg}}
 @keyframes ps-orbit-turn{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){.brand-loader img,.loader-orbit,.loader-track i,.hero-chip,.orbit-a,.orbit-b{animation:none!important}.reveal-ready{opacity:1;transform:none;transition:none}.project-card,.product-card{transition:none}}
+
+
+.catalog-thumb{width:58px;height:48px;object-fit:contain;border:1px solid #49305d;border-radius:7px;background:#100b1c;padding:3px;display:block}
+.upload-field{display:grid;gap:7px;min-width:180px;padding:10px;border:1px dashed #8755a8;border-radius:8px;background:#c58bff0b;color:#d8b7f4;font-size:9px;letter-spacing:1px}
+.upload-field input{font-size:10px;padding:7px;background:#100b1c;max-width:100%;border:0}
+.catalog-create button:disabled{opacity:.55;cursor:wait}
+@media(max-width:600px){.catalog-thumb{width:46px;height:40px}.catalog-create{grid-template-columns:1fr}}
