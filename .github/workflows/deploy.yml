@@ -19,6 +19,18 @@ jobs:
         run: node --check app.js
       - name: Validate required storefront files
         run: test -s index.html && test -s styles.css && test -s app.js
+      - name: Generate public Supabase client config
+        env:
+          SUPABASE_URL: ${{ vars.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ vars.SUPABASE_ANON_KEY }}
+        run: |
+          if [ -n "$SUPABASE_URL" ] && [ -n "$SUPABASE_ANON_KEY" ]; then
+            printf 'window.PAKSPARK_SUPABASE = { url: "%s", anonKey: "%s" };\\n' "$SUPABASE_URL" "$SUPABASE_ANON_KEY" > supabase-config.js
+          else
+            echo "Supabase Actions variables are not configured; site will remain in setup mode."
+          fi
+      - name: Validate admin JavaScript syntax
+        run: node --check admin.js
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
